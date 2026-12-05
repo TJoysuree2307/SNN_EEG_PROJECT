@@ -76,4 +76,12 @@ class ConvSNN(nn.Module):
         mem3 = self.LIF.reset_mem
 
         spikes = []
-        
+        for step in range(NUM_STEPS):
+            spikes1 = self.LIF(self.conv1(batch[:, step, :, :, :]))
+            spikes1_pool = snn.functional.leaky_integrator.pooling(spikes1, 2)
+
+            spikes2 = self.LIF(self.conv2(spikes1_pool))
+            spikes2_pool = snn.functional.leaky_integrator.pooling(spikes2, 2)
+
+            spikes3 = self.LIF3(self.fc1(spikes2_pool.flatten(1)))
+            spikes.append(spikes3)
