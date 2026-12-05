@@ -62,16 +62,16 @@ class ConvSNN(nn.Module):
         super().__init__()
         spike_grad = surrogate.fast_sigmoid()
         
-        self.conv1 = nn.Conv2d(2, 6, 5)
-        self.lif1 = snn.Leaky(beta=beta, spike_grad=spike_grad)
-        self.pool1 = nn.MaxPool2d(2, 2)
+        self.conv1 = nn.Conv2d(2, 16, kernel_size = 3, padding = 1)
+        self.lif1 = snn.Leaky(beta=0.9, spike_grad=spike_grad)
+        self.pool1 = nn.MaxPool2d(2)
         
-        self.conv2 = nn.Conv2d(6, 16, 5)
-        self.lif2 = snn.Leaky(beta=beta, spike_grad=spike_grad)
+        self.conv2 = nn.Conv2d(16, 32, kernel_size = 3, padding = 1)
+        self.lif2 = snn.Leaky(beta=0.9, spike_grad=spike_grad)
         self.pool2 = nn.MaxPool2d(2, 2)
         
-        self.fc1 = nn.Linear(16 * 5 * 5, 120)
-        self.lif3 = snn.Leaky(beta=beta, spike_grad=spike_grad)
+        self.fc = nn.Linear(32 * 8 * 8, 10)
+        self.lif3 = snn.Leaky(beta=0.9, spike_grad=spike_grad)
 
     def forward(self, batch):
         """
