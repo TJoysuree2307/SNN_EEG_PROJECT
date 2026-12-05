@@ -8,6 +8,7 @@ import tonic
 import snntorch as snn
 from snntorch import surrogate
 
+
 # load
 SEED = 42
 DATA_DIR = './data'
@@ -68,3 +69,11 @@ class ConvSNN(nn.Module):
         """
         Training here
         """
+
+        #melina and trisha: training
+        mem1 = self.LIF.reset_mem
+        mem2 = self.LIF.reset_mem
+        mem3 = self.LIF.reset_mem
+
+        spikes = []
+        
