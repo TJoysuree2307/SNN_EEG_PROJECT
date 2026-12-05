@@ -60,11 +60,21 @@ class FramedNMNIST(Dataset):
 class ConvSNN(nn.Module):
     def __init__(self):
         super().__init__()
-        """
-        Architecture here!!!
-        """
+        spike_grad = surrogate.fast_sigmoid()
+        
+        self.conv1 = nn.Conv2d(2, 6, 5)
+        self.lif1 = snn.Leaky(beta=beta, spike_grad=spike_grad)
+        self.pool1 = nn.MaxPool2d(2, 2)
+        
+        self.conv2 = nn.Conv2d(6, 16, 5)
+        self.lif2 = snn.Leaky(beta=beta, spike_grad=spike_grad)
+        self.pool2 = nn.MaxPool2d(2, 2)
+        
+        self.fc1 = nn.Linear(16 * 5 * 5, 120)
+        self.lif3 = snn.Leaky(beta=beta, spike_grad=spike_grad)
 
     def forward(self, batch):
         """
         Training here
         """
+
