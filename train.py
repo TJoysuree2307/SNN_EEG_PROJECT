@@ -78,17 +78,25 @@ class ConvSNN(nn.Module):
         """
 
         #melina and trisha: training
-        mem1 = self.LIF.reset_mem
-        mem2 = self.LIF.reset_mem
-        mem3 = self.LIF.reset_mem
+        mem1 = self.lif1.reset_mem #replace general LIF with their variables
+        mem2 = self.lif2.reset_mem
+        mem3 = self.lif3.reset_mem
 
         spikes = []
         for step in range(NUM_STEPS):
-            spikes1 = self.LIF(self.conv1(batch[:, step, :, :, :]))
-            spikes1_pool = snn.functional.leaky_integrator.pooling(spikes1, 2)
+            
+            x = self.conv1(batch[:, step, :, :, :])
+            mem1, spike1 = self.lif1(x, mem1)
+            x = self.pool1(spike1)
 
-            spikes2 = self.LIF(self.conv2(spikes1_pool))
-            spikes2_pool = snn.functional.leaky_integrator.pooling(spikes2, 2)
+            x = self.conv2(x)
+            mem2, spike2 = self.lif2(x, mem2)
+            x = self.pool2(spike2)
 
-            spikes3 = self.LIF3(self.fc1(spikes2_pool.flatten(1)))
-            spikes.append(spikes3)
+            x = x.view(x.size(0), -1)
+            x = self.fc(x)
+            mem3, spike3 = self.lif3(x, mem3)
+            
+            spikes.append(spike3)
+
+        return torch.stack(spikes, dim=1)
