@@ -55,8 +55,6 @@ class FramedNMNIST(Dataset):
         return event_frames(events), int(label)
 
 
-
-
 class ConvSNN(nn.Module):
     def __init__(self):
         super().__init__()
